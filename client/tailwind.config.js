@@ -7,7 +7,7 @@ export default defineConfig({
   theme: {
     extend: {
       colors: {
-        primary: '#2563eb', // example blue
+        primary: '#2563eb',
         borderColor: '#e5e7eb',
       }
     }
