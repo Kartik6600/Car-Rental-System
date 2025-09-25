@@ -77,6 +77,7 @@ export const getApprovedTestimonials = async (req, res) => {
       count: testimonials.length,
       reviews: testimonials // This is what your frontend expects
     });
+    res.json({ message: "Testimonials working" });
   } catch (error) {
     console.error('Error fetching testimonials:', error);
     res.status(500).json({
