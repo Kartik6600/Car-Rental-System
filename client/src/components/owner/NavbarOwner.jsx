@@ -1,11 +1,11 @@
 import { assets } from '../../assets/assets'
 import { Link } from 'react-router-dom'
-import { useAppContext } from '../../context/AppContext'
+import { AppContext } from '../../context/AppContext'
 import { motion } from 'framer-motion'
+import { useContext } from 'react'
 
 const NavbarOwner = () => {
-  const { user } = useAppContext()
-
+  const { user } = useContext(AppContext)
   return (
     <motion.div
       initial={{ y: -80, opacity: 0 }}

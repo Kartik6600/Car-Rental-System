@@ -1,12 +1,12 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect,useContext } from 'react'
 import { assets } from '../../assets/assets'
 import Title from '../../components/owner/Title'
-import { useAppContext } from '../../context/AppContext'
+import { AppContext } from '../../context/AppContext'
 import toast from 'react-hot-toast'
 import { motion } from 'motion/react'
 
 const Dashboard = () => {
-  const { axios, isOwner, currency } = useAppContext()
+  const { axios, isOwner, currency } = useContext(AppContext)
 
   const [data, setData] = useState({
     totalCars: 0,

@@ -1,11 +1,12 @@
 import Title from './Title';
 import CarCard from './CarCard';
 import { assets } from '../assets/assets';
-import { useAppContext } from '../context/AppContext';
+import { AppContext } from '../context/AppContext';
 import { motion } from 'framer-motion';
+import { useContext } from 'react';
 
 const FeaturedSection = () => {
-  const { cars, navigate } = useAppContext();
+  const { cars, navigate } = useContext(AppContext);
 
   return (
     <motion.div

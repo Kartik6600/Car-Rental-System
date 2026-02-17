@@ -1,11 +1,11 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState,useContext } from 'react';
 import Title from '../../components/owner/Title';
-import { useAppContext } from '../../context/AppContext';
+import { AppContext } from '../../context/AppContext';
 import toast from 'react-hot-toast';
 import {motion} from 'motion/react';
 
 const ManageBookings = () => {
-  const { currency, axios } = useAppContext();
+  const { currency, axios } = useContext(AppContext);
   const [bookings, setBookings] = useState([]);
 
   const fetchOwnerBookings = async () => {

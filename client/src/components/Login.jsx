@@ -1,30 +1,36 @@
-import { useState } from 'react';
-import { useAppContext } from '../context/AppContext';
+import { useState,useContext } from 'react';
+import { AppContext } from '../context/AppContext';
 import toast from 'react-hot-toast';
 
 const Login = () => {
-  const { setShowLogin, axios, setToken, navigate } = useAppContext();
+  const { setShowLogin, axios, setToken, navigate, backendUrl } = useContext(AppContext);
   const [state, setState] = useState('login');
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
 
   const onSubmitHandler = async (event) => {
-    try {
-      event.preventDefault();
-      const { data } = await axios.post(`/api/user/${state}`, { name, email, password });
-      if (data.success) {
-        navigate('/');
-        setToken(data.token);
-        localStorage.setItem('token', data.token);
-        setShowLogin(false);
-      } else {
-        toast.error(data.message);
-      }
-    } catch (error) {
-      toast.error(error.message);
+  try {
+    event.preventDefault();
+
+    const { data } = await axios.post(
+      `${backendUrl}/api/user/${state}`,
+      { name, email, password }
+    );
+
+    if (data.success) {
+      localStorage.setItem('token', data.token);
+      setToken(data.token);
+      setShowLogin(false);
+      navigate('/');
+    } else {
+      toast.error(data.message);
     }
-  };
+  } catch (error) {
+    toast.error(error.response?.data?.message || error.message);
+  }
+};
+
 
   return (
     <div

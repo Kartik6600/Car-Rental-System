@@ -1,12 +1,12 @@
-import { useState } from "react";
+import { useState,useContext } from "react";
 import { assets, menuLinks } from "../assets/assets";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { useAppContext } from "../context/AppContext";
+import { AppContext } from "../context/AppContext";
 import toast from "react-hot-toast";
 import { motion, AnimatePresence } from "framer-motion";
 
 const Navbar = () => {
-  const { setShowLogin, user, logout, isOwner, axios, setIsOwner } = useAppContext();
+  const { setShowLogin, user, logout, isOwner, axios, setIsOwner } = useContext(AppContext);
   const location = useLocation();
   const [open, setOpen] = useState(false);
   const navigate = useNavigate();

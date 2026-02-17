@@ -1,13 +1,13 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect,useContext } from 'react';
 import { assets } from '../assets/assets';
 import Title from '../components/Title';
-import { useAppContext } from '../context/AppContext';
+import { AppContext } from '../context/AppContext';
 import { motion } from 'framer-motion';
 import axios from 'axios';
 import toast from 'react-hot-toast';
 
 const MyBookings = () => {
-  const { backendUrl, user, token, currency } = useAppContext();
+  const { backendUrl, user, token, currency } = useContext(AppContext);
   const [bookings, setBookings] = useState([]);
   const [loading, setLoading] = useState(true);
   const [showReviewModal, setShowReviewModal] = useState(false);

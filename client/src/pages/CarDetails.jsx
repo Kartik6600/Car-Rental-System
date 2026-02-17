@@ -1,15 +1,15 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState,useContext } from 'react';
 import { useParams } from 'react-router-dom';
 import { assets } from '../assets/assets';
 import Loader from '../components/Loader';
-import { useAppContext } from '../context/AppContext';
+import { AppContext } from '../context/AppContext';
 import toast from 'react-hot-toast';
 import {motion} from 'motion/react'
 
 const CarDetails = () => {
 
   const {id} = useParams();
-  const {cars, navigate, axios, currency, pickupDate, setPickupDate, returnDate, setReturnDate} = useAppContext();
+  const {cars, navigate, axios, currency, pickupDate, setPickupDate, returnDate, setReturnDate} = useContext(AppContext);
   const [car, setCar] = useState(null);
 
 

@@ -1,13 +1,13 @@
-import {useState} from 'react'
+import {useState,useContext} from 'react'
 import { assets, ownerMenuLinks } from '../../assets/assets'
 import { NavLink, useLocation } from 'react-router-dom';
-import { useAppContext } from '../../context/AppContext';
+import { AppContext } from '../../context/AppContext';
 import toast from 'react-hot-toast';
 import {motion} from 'motion/react'
 
 const Sidebar = () => {
 
-    const {user, axios, fetchUser} = useAppContext() ;
+    const {user, axios, fetchUser} = useContext(AppContext);
     const location = useLocation();
     const [image, setImage] = useState('');
 

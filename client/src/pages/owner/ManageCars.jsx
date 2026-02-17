@@ -1,14 +1,14 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect,useContext } from 'react'
 import Title from '../../components/owner/Title'
 import { assets } from '../../assets/assets'
-import {useAppContext} from '../../context/AppContext'
+import { AppContext } from '../../context/AppContext'
 import toast from 'react-hot-toast'
 import {motion} from 'motion/react'
 import { FaRegEdit } from "react-icons/fa";
 
 
 const ManageCars = () => {
-  const {isOwner, axios, currency} = useAppContext();
+  const {isOwner, axios, currency} = useContext(AppContext);
   const [cars, setCars] = useState([]);
   const [editCar, setEditCar] = useState(null);
   const [formData, setFormData] = useState({

@@ -1,10 +1,10 @@
-import { useState } from "react";
+import { useState,useContext } from "react";
 import { assets, cityList } from "../assets/assets";
-import { useAppContext } from "../context/AppContext";
+import { AppContext } from "../context/AppContext";
 import { motion } from "framer-motion";
 
 const Hero = () => {
-  const {pickupDate, setPickupDate, returnDate, setReturnDate, navigate} = useAppContext();  
+  const {pickupDate, setPickupDate, returnDate, setReturnDate, navigate} = useContext(AppContext);  
   const [pickupLocation, setPickupLocation] = useState("");
   const handleSearch = (e) => {
     e.preventDefault();

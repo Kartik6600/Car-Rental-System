@@ -1,8 +1,8 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState,useContext } from 'react'
 import { assets } from '../assets/assets'
 import CarCard from '../components/CarCard'
 import { useSearchParams } from 'react-router-dom'
-import { useAppContext } from '../context/AppContext'
+import { AppContext } from '../context/AppContext'
 import toast from 'react-hot-toast'
 import { motion } from 'motion/react'
 import Title from '../components/Title'
@@ -12,7 +12,7 @@ const Cars = () => {
   const pickupLocation = searchParams.get('pickupLocation')
   const pickupDate = searchParams.get('pickupDate')
   const returnDate = searchParams.get('returnDate')
-  const { cars, axios } = useAppContext()
+  const { cars, axios } = useContext(AppContext)
   const [input, setInput] = useState('')
   const isSearchData = pickupLocation && pickupDate && returnDate
   const [filteredcars, setFilteredCars] = useState([])
