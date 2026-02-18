@@ -14,7 +14,7 @@ const Login = () => {
     event.preventDefault();
 
     const { data } = await axios.post(
-      `${backendUrl}/api/user/register`,
+      backendUrl + '/api/user/register',
       { name, email, password }
     );
 
